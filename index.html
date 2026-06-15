@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANTA — Premium Footwear</title>
+  <meta name="description" content="VANTA — design-forward sneakers built for the street. A front-end e-commerce concept." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper:  "#F0EEE7",
+            ink:    "#14130F",
+            night:  "#131316",
+            accent: "#2F44FF",
+            coral:  "#FF5A2C",
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body:    ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-paper text-ink font-body antialiased selection:bg-accent selection:text-white">
+
+  <!-- ============ ANNOUNCEMENT MARQUEE ============ -->
+  <div class="bg-ink text-paper overflow-hidden whitespace-nowrap text-xs tracking-widest uppercase">
+    <div class="marquee py-2 flex gap-10">
+      <span>Free express shipping over $150</span><span aria-hidden="true">•</span>
+      <span>New SS26 drop is live</span><span aria-hidden="true">•</span>
+      <span>30-day easy returns</span><span aria-hidden="true">•</span>
+      <span>Members get early access</span><span aria-hidden="true">•</span>
+      <span>Free express shipping over $150</span><span aria-hidden="true">•</span>
+      <span>New SS26 drop is live</span><span aria-hidden="true">•</span>
+      <span>30-day easy returns</span><span aria-hidden="true">•</span>
+      <span>Members get early access</span><span aria-hidden="true">•</span>
+    </div>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="nav" class="sticky top-0 z-40 bg-paper/80 backdrop-blur-md border-b border-ink/10">
+    <nav class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-extrabold text-2xl tracking-tight">VANTA<span class="text-accent">.</span></a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#shop"  class="nav-link">Shop</a></li>
+        <li><a href="#new"   class="nav-link">New In</a></li>
+        <li><a href="#promo" class="nav-link">Collections</a></li>
+        <li><a href="#footer" class="nav-link">About</a></li>
+      </ul>
+
+      <div class="flex items-center gap-1">
+        <button class="icon-btn" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Account">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </button>
+        <button id="cart-open" class="icon-btn relative" aria-label="Open cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M6 6 5 3H2"/></svg>
+          <span id="cart-count" class="absolute -top-0.5 -right-0.5 bg-accent text-white text-[10px] font-semibold w-4 h-4 rounded-full grid place-items-center scale-0 transition-transform">0</span>
+        </button>
+        <button id="menu-open" class="icon-btn md:hidden" aria-label="Open menu">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="max-w-7xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-12">
+    <div class="grid lg:grid-cols-12 gap-8 items-end">
+      <div class="lg:col-span-7">
+        <p data-hero class="text-sm tracking-[0.25em] uppercase text-ink/60 mb-5">Spring / Summer 26</p>
+        <h1 class="font-display font-extrabold leading-[0.9] text-[clamp(3rem,11vw,9rem)]">
+          <span class="hero-line block overflow-hidden"><span class="block">Walk like</span></span>
+          <span class="hero-line block overflow-hidden"><span class="block">you <span class="text-accent italic">mean</span> it.</span></span>
+        </h1>
+        <div data-hero class="mt-7 flex flex-col sm:flex-row sm:items-center gap-5">
+          <a href="#shop" class="magnetic inline-flex items-center gap-2 bg-ink text-paper px-7 py-4 rounded-full text-sm font-semibold">
+            Shop the drop
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="text-ink/60 text-sm max-w-xs">Engineered comfort, statement silhouettes. Built for everyday distance.</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div data-hero class="relative rounded-[28px] overflow-hidden bg-night aspect-[4/5]">
+          <img src="https://picsum.photos/seed/vanta-hero/900/1100" alt="Featured sneaker" class="w-full h-full object-cover mix-blend-luminosity opacity-90" loading="eager" />
+          <div class="absolute inset-0 bg-gradient-to-t from-accent/40 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div class="text-paper">
+              <p class="text-xs uppercase tracking-widest opacity-70">Featured</p>
+              <p class="font-display font-bold text-xl">Vanta Aero 01</p>
+            </div>
+            <span class="bg-paper text-ink text-sm font-semibold px-3 py-1.5 rounded-full">$189</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- stat strip -->
+    <div data-hero class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-px bg-ink/10 rounded-2xl overflow-hidden border border-ink/10">
+      <div class="bg-paper p-5"><p class="font-display font-bold text-2xl">240k+</p><p class="text-ink/55 text-sm">Pairs shipped</p></div>
+      <div class="bg-paper p-5"><p class="font-display font-bold text-2xl">4.9<span class="text-accent">★</span></p><p class="text-ink/55 text-sm">Avg. rating</p></div>
+      <div class="bg-paper p-5"><p class="font-display font-bold text-2xl">100%</p><p class="text-ink/55 text-sm">Carbon offset</p></div>
+      <div class="bg-paper p-5"><p class="font-display font-bold text-2xl">48h</p><p class="text-ink/55 text-sm">Express delivery</p></div>
+    </div>
+  </section>
+
+  <!-- ============ CATEGORY MARQUEE ============ -->
+  <section class="border-y border-ink/10 bg-ink text-paper overflow-hidden">
+    <div class="marquee-slow py-6 flex gap-12 items-center font-display font-bold text-3xl md:text-5xl uppercase whitespace-nowrap">
+      <span>Running</span><span class="text-accent">/</span><span>Lifestyle</span><span class="text-accent">/</span><span>Trail</span><span class="text-accent">/</span><span>Court</span><span class="text-accent">/</span>
+      <span>Running</span><span class="text-accent">/</span><span>Lifestyle</span><span class="text-accent">/</span><span>Trail</span><span class="text-accent">/</span><span>Court</span><span class="text-accent">/</span>
+    </div>
+  </section>
+
+  <!-- ============ SHOP / PRODUCTS ============ -->
+  <section id="shop" class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10" data-reveal>
+      <div>
+        <p class="text-sm tracking-[0.25em] uppercase text-ink/60 mb-2">The lineup</p>
+        <h2 class="font-display font-extrabold text-4xl md:text-5xl">Best sellers</h2>
+      </div>
+      <div id="filters" class="flex gap-2 text-sm">
+        <button class="filter-btn is-active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="running">Running</button>
+        <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+        <button class="filter-btn" data-filter="trail">Trail</button>
+      </div>
+    </div>
+
+    <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ============ PROMO / SPLIT ============ -->
+  <section id="promo" class="max-w-7xl mx-auto px-5 md:px-8 pb-16 md:pb-24">
+    <div class="grid lg:grid-cols-2 gap-5">
+      <div class="relative rounded-[28px] overflow-hidden bg-night min-h-[360px] flex items-end p-8" data-reveal>
+        <img data-parallax src="https://picsum.photos/seed/vanta-trail/1200/900" alt="Trail collection" class="absolute inset-0 w-full h-[120%] object-cover opacity-60" />
+        <div class="relative text-paper max-w-sm">
+          <p class="text-xs uppercase tracking-widest opacity-70 mb-2">Collection</p>
+          <h3 class="font-display font-extrabold text-3xl md:text-4xl leading-tight">Built for the trail</h3>
+          <p class="opacity-75 mt-3 text-sm">Grip-first outsoles and weatherproof uppers for the days the city isn't enough.</p>
+          <a href="#shop" class="magnetic inline-flex mt-5 items-center gap-2 bg-paper text-ink px-6 py-3 rounded-full text-sm font-semibold">Explore trail</a>
+        </div>
+      </div>
+
+      <div class="relative rounded-[28px] overflow-hidden bg-accent min-h-[360px] flex items-end p-8 text-white" data-reveal>
+        <div class="absolute -top-10 -right-10 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+        <div class="relative max-w-sm">
+          <p class="text-xs uppercase tracking-widest opacity-80 mb-2">Membership</p>
+          <h3 class="font-display font-extrabold text-3xl md:text-4xl leading-tight">Join the club</h3>
+          <p class="opacity-90 mt-3 text-sm">Early drops, member pricing, and free returns. No fees, ever.</p>
+          <a href="#footer" class="magnetic inline-flex mt-5 items-center gap-2 bg-white text-accent px-6 py-3 rounded-full text-sm font-semibold">Become a member</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEW IN ============ -->
+  <section id="new" class="max-w-7xl mx-auto px-5 md:px-8 pb-16 md:pb-24">
+    <div class="mb-10" data-reveal>
+      <p class="text-sm tracking-[0.25em] uppercase text-ink/60 mb-2">Fresh off the line</p>
+      <h2 class="font-display font-extrabold text-4xl md:text-5xl">New arrivals</h2>
+    </div>
+    <div id="new-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="bg-ink text-paper">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-2 gap-10 items-center">
+      <h2 class="font-display font-extrabold text-4xl md:text-6xl leading-[0.95]" data-reveal>
+        Don't miss<br><span class="text-accent">the next drop.</span>
+      </h2>
+      <div data-reveal>
+        <p class="text-paper/70 mb-5 max-w-md">Sign up for first access to limited releases and members-only pricing.</p>
+        <div class="flex flex-col sm:flex-row gap-3 max-w-md">
+          <input id="email" type="email" placeholder="you@email.com" class="flex-1 bg-transparent border border-paper/30 rounded-full px-5 py-3.5 text-sm placeholder:text-paper/40 focus:border-accent focus:outline-none" />
+          <button id="subscribe" class="magnetic bg-accent text-white px-7 py-3.5 rounded-full text-sm font-semibold whitespace-nowrap">Notify me</button>
+        </div>
+        <p id="sub-msg" class="text-accent text-sm mt-3 h-5"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="footer" class="bg-night text-paper/80">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <p class="font-display font-extrabold text-3xl text-paper">VANTA<span class="text-accent">.</span></p>
+        <p class="text-sm mt-3 max-w-xs">Design-forward footwear, made to move. A front-end concept build.</p>
+      </div>
+      <div>
+        <p class="text-paper font-semibold mb-3">Shop</p>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-accent">Running</a></li><li><a href="#" class="hover:text-accent">Lifestyle</a></li><li><a href="#" class="hover:text-accent">Trail</a></li><li><a href="#" class="hover:text-accent">Sale</a></li></ul>
+      </div>
+      <div>
+        <p class="text-paper font-semibold mb-3">Help</p>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-accent">Shipping</a></li><li><a href="#" class="hover:text-accent">Returns</a></li><li><a href="#" class="hover:text-accent">Size guide</a></li><li><a href="#" class="hover:text-accent">Contact</a></li></ul>
+      </div>
+      <div>
+        <p class="text-paper font-semibold mb-3">Follow</p>
+        <ul class="space-y-2 text-sm"><li><a href="#" class="hover:text-accent">Instagram</a></li><li><a href="#" class="hover:text-accent">TikTok</a></li><li><a href="#" class="hover:text-accent">X / Twitter</a></li></ul>
+      </div>
+    </div>
+    <div class="border-t border-paper/10">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-5 flex flex-col sm:flex-row justify-between gap-2 text-xs text-paper/50">
+        <p>© 2026 VANTA. Concept project — not a real store.</p>
+        <p>Built with HTML · Tailwind · GSAP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-ink/40 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity"></div>
+  <aside id="cart" class="fixed top-0 right-0 h-full w-full max-w-md bg-paper z-50 translate-x-full transition-transform duration-500 flex flex-col shadow-2xl">
+    <div class="flex items-center justify-between px-6 py-5 border-b border-ink/10">
+      <h3 class="font-display font-bold text-xl">Your bag</h3>
+      <button id="cart-close" class="icon-btn" aria-label="Close cart">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-4 space-y-4"></div>
+    <div class="border-t border-ink/10 px-6 py-5 space-y-4">
+      <div class="flex justify-between text-sm"><span class="text-ink/60">Subtotal</span><span id="cart-subtotal" class="font-semibold">$0</span></div>
+      <button class="w-full bg-ink text-paper py-4 rounded-full text-sm font-semibold hover:bg-accent transition-colors">Checkout</button>
+      <p class="text-center text-xs text-ink/45">Shipping &amp; taxes calculated at checkout</p>
+    </div>
+  </aside>
+
+  <!-- ============ MOBILE MENU ============ -->
+  <div id="menu" class="fixed inset-0 bg-paper z-50 translate-y-full transition-transform duration-500 flex flex-col md:hidden">
+    <div class="flex items-center justify-between px-5 h-16 border-b border-ink/10">
+      <span class="font-display font-extrabold text-2xl">VANTA<span class="text-accent">.</span></span>
+      <button id="menu-close" class="icon-btn" aria-label="Close menu">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-2 p-6 font-display font-bold text-4xl">
+      <a href="#shop"  class="menu-link py-2">Shop</a>
+      <a href="#new"   class="menu-link py-2">New In</a>
+      <a href="#promo" class="menu-link py-2">Collections</a>
+      <a href="#footer" class="menu-link py-2">About</a>
+    </nav>
+  </div>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
